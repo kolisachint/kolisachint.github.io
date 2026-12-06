@@ -104,7 +104,10 @@ cmd_audit() {
   # "The hoocode pages describe only what the Rust build does." Features of the
   # retired TypeScript build, and flags `hoocode --help` no longer lists, must
   # not come back through a copy-paste.
-  local ts_terms='extension|~/\.hoocode/agent|/share\b|--export|--theme|--no-themes|--verbose|--platform|--agent\b|--enable-webtools|--enable-todowrite|--enable-semantic-index|--print-token-surface|canvas|hoocode resources|hoocode-ts|\.ts\b'
+  # "extension" alone is too wide: the Rust build ships plugin WASM components
+  # and native helpers (CHANGELOG, 2026-11-18), so only the retired flags and
+  # the retired extensions folder are named here.
+  local ts_terms='--(no-)?extensions?\b|extensions/|~/\.hoocode/agent|/share\b|--export|--theme|--no-themes|--verbose|--platform|--agent\b|--enable-webtools|--enable-todowrite|--enable-semantic-index|--print-token-surface|canvas|hoocode resources|hoocode-ts|\.ts\b'
   local stale
   stale=$(grep -rniE "$ts_terms" src/content/docs/hoocode/ src/pages/hoocode/ 2>/dev/null \
           | grep -v '^\S*:\s*\*' | grep -viE 'retired|TypeScript build that used')
