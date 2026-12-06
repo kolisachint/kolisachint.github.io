@@ -12,9 +12,12 @@ to move it.
 | `~/.hoocode/models.json` | Your own providers and models, for example a local OpenAI-compatible server |
 | `~/.hoocode/hoo-config.json` | Agent modes and tool approval rules, written on first run ([below](#modes-and-approvals)) |
 | `~/.hoocode/skills/` | Skills |
-| `~/.hoocode/themes/` | Custom themes, one JSON file each. `/theme` lists `auto`, the built-in themes `dark`, `dusk`, `high-contrast` (white text on black, for low vision), `light` and `paper`, and your files here (by file name, with the path shown). A theme may set `"inherits": "<name>"` to take the colors it leaves out from a built-in theme or another file here. The `theme` setting also accepts `auto` (follows the terminal background). A file that does not load, or a name that is not a theme, shows a warning under theme diagnostics: a switch keeps the theme on screen, and at startup the built-in `dark` stands in until the setting is fixed. |
+| `~/.hoocode/themes/` | Custom themes, one JSON file each. `/theme` lists `auto`, the built-in themes `dark`, `dusk`, `high-contrast` (white text on black, for low vision), `light` and `paper`, and your files here (by file name, with the path shown). A theme may set `"inherits": "<name>"` to take the colors it leaves out from a built-in theme or another file here. Plugin and MCP tool names take the `toolExternal` color; a theme that leaves it out shows them in the tool name color. The `theme` setting also accepts `auto` (follows the terminal background). A file that does not load, or a name that is not a theme, shows a warning under theme diagnostics: a switch keeps the theme on screen, and at startup the built-in `dark` stands in until the setting is fixed. |
 | `~/.hoocode/themes/defaults/` | Reference copies of the built-in themes (`dark.json`, `dusk.json`, `high-contrast.json`, `light.json`, `paper.json`) and `theme-schema.json`. hoocode writes them again after each upgrade, so they match the version you run; a copy you edit is replaced at the next upgrade. The folder is not a theme list: `/theme` never shows it. To start a custom theme, copy one up a level to `~/.hoocode/themes/`, rename it, and change what you need. A shorter theme can instead set `"inherits": "dark"` (or `"light"`, or another file in `~/.hoocode/themes/`) and keep only its own colors. For editor completion, set a custom theme's `"$schema"` to the local `theme-schema.json` path. |
 | `~/.hoocode/sessions/` | Saved sessions |
+
+Session names: a session starts with a two-word slug. After its first run and after each compaction, the cheapest model you scoped for the session's provider proposes a name, and keeps the old one unless the goal changed. A name you set with `/name` is never replaced. Print and json runs name once, at the end. To turn this off, set `"autoNameSessions": false` in `settings.json`.
+
 
 ## Per project
 
@@ -37,8 +40,8 @@ Each one is also listed by `hoocode --help`. Provider API keys (such as
 | `HOOCODE_USER_AGENTS_DIR` | Folder for user plugins and `mcp.json` (default: `~/.agents`). |
 | `HOOCODE_PACKAGE_DIR` | Folder of hoocode's bundled files such as `CHANGELOG.md` (for Nix/Guix store paths). |
 | `HOOCODE_CODING_AGENT_SESSION_DIR` | Session storage directory (overridden by `--session-dir`). |
-| `HOOCODE_CA_CERT` | Path to an extra PEM CA bundle to trust for hoocode's own TLS traffic (additive; verification stays on). Precedence: `--ca-cert` > this > `NODE_EXTRA_CA_CERTS`. |
-| `HOOCODE_USE_SYSTEM_CA` | Also trust the OS/system CA store when set to `1`, `true` or `yes` (same as `--use-system-ca`). |
+| `HOOCODE_CA_CERT` | Path to an extra PEM CA bundle to trust for hoocode's own TLS traffic, including plugin (WASM) network requests, which connect directly and do not use `HTTPS_PROXY` yet (additive; verification stays on). Precedence: `--ca-cert` > this > `NODE_EXTRA_CA_CERTS`. |
+| `HOOCODE_USE_SYSTEM_CA` | Also trust the OS/system CA store when set to `1`, `true` or `yes` (same as `--use-system-ca`). Applies to plugin (WASM) network requests too. |
 | `NODE_EXTRA_CA_CERTS` | Path to an extra PEM CA bundle (the lowest-precedence CA source). |
 | `HOOCODE_TELEMETRY` | Set to `1`, `true` or `yes`, or `0`, `false` or `no`, to override the `enableInstallTelemetry` setting (OpenRouter app attribution headers). |
 
@@ -50,18 +53,84 @@ state, and `/mcp login <server>` signs in to one that needs it.
 
 ## Plugins
 
-Plugins add skills, subagents and MCP servers. They live in `~/.agents/plugins/`
+Plugins add skills, MCP servers and tools. They live in `~/.agents/plugins/`
 (yours) and `.agents/plugins/` (the project's). Manage them with `/plugin` in a
-session: add a marketplace, then install from it.
+session: add a marketplace, then install from it. A plugin's tools and MCP servers
+are live as soon as you install, update or remove it, with no `/reload`. Its skills
+load on `/reload`.
 
 ```text
 /plugin marketplace add <git-url-or-owner/repo>
 /plugin install <plugin>@<marketplace>
 ```
 
+Two marketplaces are built in and trusted: `claude-plugins-official` and
+`hoo-plugins` (`/plugin install webtools@hoo-plugins`). Installs from them need no
+extra grant.
+
 The same commands work from the shell, without a session: `hoocode install`,
 `hoocode remove`, `hoocode list` and `hoocode plugin ...`. See
 [Commands](commands.md).
+
+A plugin may also ship a WASM component at `dev.hoocode/extension.wasm`. Its tools
+appear to the model under the names the plugin gives them, with no prefix (`WebFetch`,
+for example). They are live as soon as the plugin is installed, updated or removed, with
+no `/reload`.
+
+A plugin may also ship a native helper: a per-platform binary the plugin names in its `mcp.json` and describes in `extensions."dev.hoocode".native`. hoocode starts one helper per session on first use. Its tools appear under the names the plugin declares, with no prefix, and are live with no `/reload`. Only trusted plugins start helpers.
+
+- The binary is downloaded once per version into `~/.hoocode/plugin-bin/<plugin>/<version>/`, checksum verified. To use an installed binary instead (offline or IT-approved installs), set an absolute path in your user `settings.json` (project settings are ignored: a cloned repo cannot redirect the helper):
+
+```json
+{ "nativeHelpers": { "<plugin>": { "binaryPath": "/abs/path" } } }
+```
+
+- Shell sees each started helper: `HOOCODE_HELPER_SOCKET_<PLUGIN>` is its socket, `HOOCODE_HELPER_BIN_<PLUGIN>` is the binary it was started from. A plugin's skill runs its CLI fallback through the binary variable, which is set from the first tool call on (subagents learn it on their first shared tool call). The binary is not on `PATH`.
+
+- Each declared tool carries a permission hint. `read` runs without asking. `act` asks like an edit, and is denied where your mode denies Write or Edit. `dangerous` always asks unless your mode's `auto_allow` names it, even with `skip_permissions` (where nobody can answer, it stays blocked).
+- Subagents get a helper's tools only when the plugin marks it shared. Other helpers are root-only, as are plain MCP plugin servers.
+- Native helpers are not available in `hoocode app-server`: its sessions register no native tools. Single-session paths (TUI, print, json, rpc) are unaffected.
+
+- Tool names. An MCP server's tool appears as `mcp__<server>__<tool>`, for example
+  `mcp__github__create_issue`. `--tools`, `--disallowed-tools` and an agent's `tools`
+  and `disallowedTools` take a name or a selector: `plugin:<plugin>` (every tool of a
+  plugin), `plugin:<plugin>/<Tool>`, `plugin:*`, `mcp:<server>`, `mcp:<server>/<tool>`
+  and `mcp:*`. An entry that is neither is malformed: `--tools` and `--disallowed-tools`
+  stop with an error, an agent definition with one is rejected, and a permission rule with
+  one stops hoocode from starting. The old `ext_*` and `mcp_*` names are gone, with no alias.
+  A bare name (`echo`, a plugin tool's name) is kept as written, and matches the tool of
+  that name at start, case-insensitively. A name that matches no tool is ignored with a
+  warning. Claude Code names with a hoocode alias (`Bash`, `Grep`) still map to the hoocode tool.
+- Two plugin or MCP tools with the same name: the first one loaded is used, and the
+  other is skipped with a diagnostic that names both. A plugin tool never replaces a
+  built-in tool.
+
+- A component runs only when its plugin is trusted, the same trust that lets the
+  plugin's MCP servers start without a `/mcp` grant. An untrusted plugin's component
+  is skipped, and the session says so under diagnostics.
+- Web access (fetch and search) is the webtools plugin, not a built-in tool: install it
+  with `/plugin install webtools@hoo-plugins`. Its tools are `WebFetch` and `WebSearch`.
+  Its settings go under `pluginConfig.webtools.<key>`
+  (`searchProvider`, `braveApiKey`, `tavilyApiKey`, `searxngUrl`, `searxngApiKey`,
+  `searchFallback`). A call that reaches the network asks you like `WebFetch`. Later
+  requests in the same call (for example redirects) do not ask again.
+- Network access for any plugin's tool, not only webtools, is the `WebFetch` permission
+  category. A mode whose `enabled_tools` does not list `WebFetch` blocks that request
+  ("not enabled") even when the plugin's own call runs, so list `WebFetch` in `enabled_tools`
+  as well as `plugin:<plugin>`. Add `WebFetch` to `auto_allow` to answer the request without
+  asking. `plugin:<plugin>` alone does not allow a plugin's network access.
+- A plugin reads its own settings under `pluginConfig.<plugin>.<key>` in your user
+  `settings.json` (`~/.hoocode/settings.json`). It is read from user settings only, never
+  from a project's `.hoocode/settings.json`, so a cloned repository cannot point a plugin
+  at its own server. Only string values are read. After you edit them, run `/reload`
+  (or start a new session) for the plugin's tools to use the new values:
+
+```json
+{ "pluginConfig": { "webtools": { "braveApiKey": "..." } } }
+```
+
+- hoocode compiles each component once into `~/.hoocode/cache/wasm`. The folder is
+  safe to delete; the next start compiles again.
 
 `hoocode config` opens a list for turning skills, prompts and other resources on or
 off. Themes are not in it: pick one with `/theme`.
@@ -149,6 +218,14 @@ is no header, logo or frame; dialogs open as panes in the prompt's place.
   `allowed_write_paths` limits Edit and Write to matching paths, `auto_allow` runs
   tools without asking, and `allowed_bash_commands` / `denied_bash_commands` take regexes.
   A key you leave out takes the shipped value above; set it (even to `[]`) to override.
+- **Tool selectors in rules**: `denied_tools`, `enabled_tools` and `auto_allow` take the
+  same selectors as `--tools`. A bare name (`WebFetch`) matches the tool of that name from
+  any source, case-insensitively. `plugin:webtools` is every tool of that plugin,
+  `plugin:webtools/WebFetch` one tool of it, `plugin:*` every plugin tool, `mcp:github`
+  every tool of that MCP server and `mcp:github/create_issue` one of them. Plugin tools
+  are not asked about one by one: their network access is asked as `WebFetch`, once per
+  site. A malformed entry stops hoocode from starting, with a message that names the mode
+  and the entry, until it is fixed.
 - **Approval card** (`Allow Shell?`): press `1` to allow once, `2` to always allow
   (when offered), `3` to refuse and tell the agent why. `e` edits the command first, and
   any other letter starts typing a reply that `enter` sends as the reason. `enter`

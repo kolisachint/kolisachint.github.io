@@ -100,7 +100,7 @@ install -m 755 hoocode-aarch64-apple-darwin/hoocode ~/.local/bin/hoocode
 
 ## From source
 
-Rust 1.88 or newer.
+Rust 1.95 or newer.
 
 ```bash
 git clone https://github.com/kolisachint/hoocode
@@ -110,4 +110,4 @@ cargo install --locked --path crates/hoocode-code-main --bin hoocode
 
 ## Updating
 
-`hoocode update` prints the right update command for the way you installed it.
+`hoocode update` (or `/update` in a session) checks for a newer release and installs it: the release archive, checked against the release's `SHA256SUMS`, for curl and direct installs, or the package manager for npm, bun and pip installs. `hoocode update --check` only reports whether an update is available.
