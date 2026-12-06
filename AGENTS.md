@@ -347,9 +347,11 @@ enforces them on every copy.
 **Only what the Rust build does.** Check a claim against `hoocode --help` (the
 source is `crates/hoocode-code-cli/src/help_text.rs`), the README and the
 CHANGELOG before writing it. Not available: Windows, crates.io, Homebrew. Never
-mention extensions, `-e`, `--export`, `/share`, canvases, `hoocode resources`,
+mention the retired TypeScript extensions (`--extension`, `--no-extensions`,
+canvas extensions), `--export`, `/share`, canvases, `hoocode resources`,
 `~/.hoocode/agent`, `.ts` examples, or a flag `--help` no longer lists.
-`bin/site audit` greps for these.
+Plugin WASM components and native helpers are the Rust build's feature (CHANGELOG,
+2026-11-18) and may be described. `bin/site audit` greps for the banned terms.
 
 **Versions.** Say what the current release is (`source.writtenFor` in the nav
 file) and mark anything from the CHANGELOG's Unreleased section as coming in
