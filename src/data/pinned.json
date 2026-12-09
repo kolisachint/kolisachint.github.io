@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-08T18:41:15.781Z",
+  "fetchedAt": "2026-12-09T21:15:39.264Z",
   "repos": [
     {
       "name": "hoocode",
@@ -32,7 +32,7 @@
       "language": "Rust",
       "stars": 0,
       "topics": [],
-      "pushedAt": "2026-12-08T18:23:04Z",
+      "pushedAt": "2026-12-09T04:09:53Z",
       "readme": "A fast, minimal note-taking app. Notes are plain Markdown files in a folder you choose, styled as you type. Written in Rust with GPUI, a GPU-accelerated UI framework.\n\nInstall · User guide · Shortcuts · Website · Contributing"
     },
     {
