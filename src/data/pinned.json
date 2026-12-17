@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-16T17:22:02.767Z",
+  "fetchedAt": "2026-12-17T13:20:26.877Z",
   "repos": [
     {
       "name": "hoocode",
@@ -21,7 +21,7 @@
         "cli",
         "developer-tools"
       ],
-      "pushedAt": "2026-12-15T20:23:26Z",
+      "pushedAt": "2026-12-17T11:32:26Z",
       "readme": "hoocode reads your code, runs commands, edits files and talks to the model of your choice, from a full-screen terminal UI or as a one-shot command. It is a single native binary: no Node, no Python, no runtime to install.\n\nhoocode runs on macOS and Linux, on x64 and arm64. The Linux builds are static (musl), so one binary runs on any distro. There is no Windows build yet."
     },
     {
@@ -32,7 +32,7 @@
       "language": "Rust",
       "stars": 0,
       "topics": [],
-      "pushedAt": "2026-12-16T13:17:27Z",
+      "pushedAt": "2026-12-17T13:17:07Z",
       "readme": "A fast, minimal note-taking app. Notes are plain Markdown files in a folder you choose, styled as you type. Written in Rust with GPUI, a GPU-accelerated UI framework.\n\nInstall · User guide · Shortcuts · Website · Contributing"
     },
     {
@@ -43,7 +43,7 @@
       "language": "Rust",
       "stars": 0,
       "topics": [],
-      "pushedAt": "2026-12-15T11:20:15Z",
+      "pushedAt": "2026-12-17T12:57:53Z",
       "readme": "Local, offline voice-to-text for macOS and Linux (Hyprland on Wayland). On macOS, Jisuno is a menu bar app and a jisuno command. On Linux it is an app started from Hyprland, driven by key binds. Hold a key, speak, release: the text goes into the app you were using. Hold the other key and say a command phrase: Jisuno runs the steps you set for it. Speech recognition runs on your machine with Parakeet TDT 0.6B (ONNX), or optionally Nemotron Speech Streaming 0.6B. No audio…"
     }
   ]
