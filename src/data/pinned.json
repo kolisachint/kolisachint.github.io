@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-18T12:56:36.598Z",
+  "fetchedAt": "2026-12-19T12:25:45.401Z",
   "repos": [
     {
       "name": "hoocode",
@@ -32,7 +32,7 @@
       "language": "Rust",
       "stars": 0,
       "topics": [],
-      "pushedAt": "2026-12-17T15:39:23Z",
+      "pushedAt": "2026-12-19T00:56:20Z",
       "readme": "A fast, minimal note-taking app. Notes are plain Markdown files in a folder you choose, styled as you type. Written in Rust with GPUI, a GPU-accelerated UI framework.\n\nInstall · User guide · Shortcuts · Website · Contributing"
     },
     {
@@ -54,7 +54,7 @@
       "language": "Rust",
       "stars": 0,
       "topics": [],
-      "pushedAt": "2026-12-17T19:43:19Z",
+      "pushedAt": "2026-12-18T17:16:21Z",
       "readme": "One person and a swarm of agents, on your own laptop.\n\nYou ask in a channel. A task starts for it, and a hoocode worker does the work in the channel's folder. When a task needs you (a command to approve, a question, finished work to look over) it turns amber and waits, with answer buttons, on your Mac, your Linux machine and your iPhone."
     }
   ]
