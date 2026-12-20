@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-19T12:25:45.401Z",
+  "fetchedAt": "2026-12-20T12:31:50.875Z",
   "repos": [
     {
       "name": "hoocode",
@@ -21,7 +21,7 @@
         "cli",
         "developer-tools"
       ],
-      "pushedAt": "2026-12-18T09:11:06Z",
+      "pushedAt": "2026-12-20T09:58:35Z",
       "readme": "hoocode reads your code, runs commands, edits files and talks to the model of your choice, from a full-screen terminal UI or as a one-shot command. It is a single native binary: no Node, no Python, no runtime to install.\n\nhoocode runs on macOS and Linux, on x64 and arm64. The Linux builds are static (musl), so one binary runs on any distro. There is no Windows build yet."
     },
     {
@@ -30,7 +30,7 @@
       "url": "https://github.com/kolisachint/inkuno",
       "homepage": null,
       "language": "Rust",
-      "stars": 0,
+      "stars": 1,
       "topics": [],
       "pushedAt": "2026-12-19T00:56:20Z",
       "readme": "A fast, minimal note-taking app. Notes are plain Markdown files in a folder you choose, styled as you type. Written in Rust with GPUI, a GPU-accelerated UI framework.\n\nInstall · User guide · Shortcuts · Website · Contributing"
@@ -41,7 +41,7 @@
       "url": "https://github.com/kolisachint/jisuno",
       "homepage": null,
       "language": "Rust",
-      "stars": 0,
+      "stars": 1,
       "topics": [],
       "pushedAt": "2026-12-17T12:57:53Z",
       "readme": "Local, offline voice-to-text for macOS and Linux (Hyprland on Wayland). On macOS, Jisuno is a menu bar app and a jisuno command. On Linux it is an app started from Hyprland, driven by key binds. Hold a key, speak, release: the text goes into the app you were using. Hold the other key and say a command phrase: Jisuno runs the steps you set for it. Speech recognition runs on your machine with Parakeet TDT 0.6B (ONNX), or optionally Nemotron Speech Streaming 0.6B. No audio…"
@@ -52,9 +52,9 @@
       "url": "https://github.com/kolisachint/hoomate",
       "homepage": null,
       "language": "Rust",
-      "stars": 0,
+      "stars": 1,
       "topics": [],
-      "pushedAt": "2026-12-18T17:16:21Z",
+      "pushedAt": "2026-12-19T20:12:49Z",
       "readme": "One person and a swarm of agents, on your own laptop.\n\nYou ask in a channel. A task starts for it, and a hoocode worker does the work in the channel's folder. When a task needs you (a command to approve, a question, finished work to look over) it turns amber and waits, with answer buttons, on your Mac, your Linux machine and your iPhone."
     }
   ]
