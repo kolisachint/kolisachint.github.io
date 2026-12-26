@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-25T13:58:40.382Z",
+  "fetchedAt": "2026-12-26T13:21:23.573Z",
   "repos": [
     {
       "name": "hoocode",
@@ -21,7 +21,7 @@
         "cli",
         "developer-tools"
       ],
-      "pushedAt": "2026-12-25T13:34:20Z",
+      "pushedAt": "2026-12-25T19:34:05Z",
       "readme": "hoocode reads your code, runs commands, edits files and talks to the model of your choice, from a full-screen terminal UI or as a one-shot command. It is a single native binary: no Node, no Python, no runtime to install.\n\nhoocode runs on macOS and Linux, on x64 and arm64. The Linux builds are static (musl), so one binary runs on any distro. There is no Windows build yet."
     },
     {
@@ -54,7 +54,7 @@
       "language": "Rust",
       "stars": 1,
       "topics": [],
-      "pushedAt": "2026-12-24T11:53:21Z",
+      "pushedAt": "2026-12-25T22:52:45Z",
       "readme": "One person and a swarm of agents, on your own laptop.\n\nYou ask in a channel. A task starts for it, and a hoocode worker does the work in the channel's folder. When a task needs you (a command to approve, a question) it waits on Home with its answer buttons, on your Mac, your Linux machine and your iPhone. What it makes is an artefact: a document, a table, a page or a picture that opens at full size."
     }
   ]
