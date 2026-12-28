@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-27T13:30:51.604Z",
+  "fetchedAt": "2026-12-28T16:52:55.325Z",
   "repos": [
     {
       "name": "hoocode",
@@ -21,7 +21,7 @@
         "cli",
         "developer-tools"
       ],
-      "pushedAt": "2026-12-26T22:32:56Z",
+      "pushedAt": "2026-12-28T15:47:41Z",
       "readme": "hoocode reads your code, runs commands, edits files and talks to the model of your choice, from a full-screen terminal UI or as a one-shot command. It is a single native binary: no Node, no Python, no runtime to install.\n\nhoocode runs on macOS and Linux, on x64 and arm64. The Linux builds are static (musl), so one binary runs on any distro. There is no Windows build yet."
     },
     {
@@ -32,7 +32,7 @@
       "language": "Rust",
       "stars": 1,
       "topics": [],
-      "pushedAt": "2026-12-27T10:30:03Z",
+      "pushedAt": "2026-12-27T18:32:21Z",
       "readme": "A fast, minimal note-taking app. Notes are plain Markdown files in a folder you choose, styled as you type. Written in Rust with GPUI, a GPU-accelerated UI framework.\n\nInstall · User guide · Shortcuts · Website · Contributing"
     },
     {
