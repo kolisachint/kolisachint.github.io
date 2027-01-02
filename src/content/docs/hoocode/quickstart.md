@@ -18,7 +18,7 @@ then shows **SKIP PERMISSIONS**).
 
 | Type | What it does |
 |---|---|
-| `/model` | Pick a model (Ctrl+X, then m, cycles through your favourites) |
+| `/model` | Pick the model for your chat and for each kind of work (Ctrl+X, then m, cycles through them) |
 | `/mode` | Switch between ask, plan, build and debug (or press Shift+Tab) |
 | `/resume` | Reopen an earlier session in this folder |
 | `@path/to/file` | Attach a file to your message |
@@ -50,7 +50,7 @@ conversations are compacted automatically. `--no-session` keeps a run ephemeral.
 ```bash
 hoocode -p "Summarise this repo"                  # answer and exit
 hoocode -p --mode json "List the TODOs in src/"   # JSON events
-hoocode --tools Read,CodeSearch -p "Review src/"  # read-only
+hoocode --tools Read,Shell:read-only -p "Review src/"  # read-only
 hoocode --mode rpc                                # JSON-RPC
 ```
 

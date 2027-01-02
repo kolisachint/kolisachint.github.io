@@ -41,7 +41,7 @@ and does not open the picker.
 | `-r`, `--resume` | Choose a session to resume |
 | `--session <path or id>` | Open that session. One process writes a session at a time: a session another process has open is refused with its process id |
 | `--no-session` | Don't save this run |
-| `-t`, `--tools <list>` | Only these tools, e.g. `Read,CodeSearch` for a read-only run |
+| `-t`, `--tools <list>` | Only these tools, e.g. `Read,Shell:read-only` for a read-only run. `Shell:read-only` is a Shell that runs only commands that read (`rg`, `find`, `git log` and so on); any other command is blocked, even with `--skip-permissions` |
 | `--thinking <level>` | `off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max` |
 | `--skip-permissions` | Run every tool without asking for approval (mode rules still apply). Same as `HOOCODE_SKIP_PERMISSIONS=1` |
 | `--light` | Minimal low-token preset for small or local models |
@@ -50,9 +50,16 @@ and does not open the picker.
 | `--ca-cert <path>` | Trust an extra PEM CA bundle for hoocode's HTTPS traffic, such as a TLS-intercepting proxy's CA. Verification stays on. Also applies to plugin (WASM) network requests, which connect directly and do not use `HTTPS_PROXY` yet. See [configuration](configuration.md) |
 | `--use-system-ca` | Also trust the operating system's CA store. Also applies to plugin (WASM) network requests |
 
-Built-in tools: **Read**, **Shell**, **Edit**, **Write** and **CodeSearch**.
+Built-in tools: **Read**, **Shell**, **Edit** and **Write**, plus **Image** and **Video** when a
+login can make them (each one asks first). See [images](configuration.md#images) and
+[videos](configuration.md#videos).
 
-**Image** (creates and edits pictures) is off until you turn it on. See [images](configuration.md#images).
+Two groups are built in but off until you turn them on in `/settings`, **Tools**: **Web**
+(`WebFetch`, `WebSearch`, see [web](configuration.md#web)) and **Browser** (`BrowserOpen` and seven more, see
+[browser](browser.md)).
+
+There is no `CodeSearch` tool any more: the model searches with `rg` in Shell. A tool list, mode or
+subagent that still names `CodeSearch` (or Claude's `Grep` and `Glob`) gets `Shell:read-only`.
 
 ## Detached sessions
 
@@ -60,7 +67,7 @@ The model can hand work to a fresh session with `SessionSpawn`. Before it starts
 you see the brief (Goal, Decisions, Dead ends, Next step) in the approval card, and
 what will run unattended: the tools your `auto_allow` setting approves without asking.
 The new session runs on its own in this folder and outlives hoocode. It returns
-nothing to the session that started it. The task panel's **Detached** tab lists each
+nothing to the session that started it. The task pane lists each
 one as `detached  <goal>  <status>`, with status `running`, `parked`, `done` or
 `failed: <reason>`. A call that needs approval parks the run until you open it with
 `hoocode --session <path>` (the path is on its row) and answer yes, no, or approve
